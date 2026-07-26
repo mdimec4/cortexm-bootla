@@ -1,0 +1,16 @@
+simple bootloader for lm3s6965evb
+
+$ qemu-system-arm -M lm3s6965evb -s -S -nographic -kernel bootloader.elf -semihosting-config enable=on
+
+in another termnal
+
+$ arm-none-eabi-gdb app.elf
+(gdb) target remote :1234
+(gdb) load app.elf
+(gdb) b app_entry
+(gdb) continue
+
+
+
+# (gdb) add-symbol-file app.elf 0x00020000
+# (gdb) restore app.bin binary 0x00020000
